@@ -11,7 +11,7 @@ const splitLongParagraph = (paragraph: string) => {
   let rest = [...paragraph];
 
   while (rest.length > CHARACTERS_PER_PAGE) {
-    const lastSpace = rest.lastIndexOf(" ", CHARACTERS_PER_PAGE);
+    const lastSpace = rest.lastIndexOf(" ", CHARACTERS_PER_PAGE - 1);
     const end = lastSpace > 0 ? lastSpace + 1 : CHARACTERS_PER_PAGE;
 
     chunks.push(rest.slice(0, end).join(""));
