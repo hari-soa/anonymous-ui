@@ -1,0 +1,15 @@
+{
+  "name": "Ghosary",
+  "short_name": "Ghosary",
+  "description": "Write your thoughts, stories and feelings freely. No name, no account.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9f0df",
+  "theme_color": "#f7b47e",
+  "icons": [
+    { "src": "/icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskableIcon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
