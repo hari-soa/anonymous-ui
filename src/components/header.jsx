@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logo from "../icons/logo.jpg";
+import logo from "../icons/logo.png";
 import {
   HEADER_STYLE,
   LOGO_STYLE,
