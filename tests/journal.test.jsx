@@ -35,7 +35,10 @@ describe("Journal", () => {
     };
   });
 
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
 
   it("shows the published entries in their month", async () => {
     fetchMock.mockReturnValueOnce(
@@ -103,6 +106,9 @@ describe("Journal", () => {
       respondWith({ entries: [{ ...ENTRY, content }], nextCursor: null }),
     );
     render(<Journal />);
+
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(632);
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ width: 300 });
 
     fireEvent.click(await screen.findByText("Read"));
     fireEvent.click(screen.getByText("Next →"));
