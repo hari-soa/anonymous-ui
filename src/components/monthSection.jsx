@@ -1,8 +1,10 @@
+import { getQuote } from "../utils/quotes";
 import EntryCard from "./entryCard";
 import {
   HEADING_STYLE,
   LINE_STYLE,
   LIST_STYLE,
+  QUOTE_STYLE,
   SECTION_STYLE,
 } from "../styles/monthSectionStyles";
 
@@ -13,6 +15,7 @@ const MonthSection = ({ month }) => (
       {month.label}
       <span className={LINE_STYLE} />
     </h2>
+    <p className={QUOTE_STYLE}>{getQuote(month.key)}</p>
     <div className={LIST_STYLE}>
       {month.entries.map((entry) => (
         <EntryCard key={entry.id} entry={entry} />
