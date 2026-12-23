@@ -17,8 +17,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: cypress-io/github-action@v6
-        with:
-          install-command: npx cypress install
-          start: npm start
-          wait-on: http://localhost:3000
+      - run: npx cypress install
+      - run: |
+          npm start &
+          curl --retry 30 --retry-delay 1 --retry-connrefused --fail http://localhost:3000 > /dev/null
+          npm run e2e
