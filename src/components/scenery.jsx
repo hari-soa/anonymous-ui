@@ -26,7 +26,7 @@ const Scenery = () => (
   <div className={SCENERY_STYLE} aria-hidden="true">
     <svg className={TREE_STYLE} viewBox="0 0 260 800" preserveAspectRatio="xMaxYMin meet">
       <path
-        d="M262 800H222C240 600 236 420 224 290C200 230 160 190 120 150L130 140C170 170 205 190 222 215C220 160 205 110 180 70L195 66C218 100 232 140 238 190L262 120Z"
+        d="M262 2400H222V800C240 600 236 420 224 290C200 230 160 190 120 150L130 140C170 170 205 190 222 215C220 160 205 110 180 70L195 66C218 100 232 140 238 190L262 120Z"
         fill="#8a5a3b"
       />
       {CANOPY.map(([x, y, radius, color]) => (
