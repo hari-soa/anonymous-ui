@@ -7,7 +7,7 @@ export const CLOSE_STYLE = "cursor-pointer rounded px-2 py-2 text-sm text-faded 
 export const TITLE_STYLE = "font-title text-ember mt-1 text-4xl font-semibold wrap-anywhere";
 export const BODY_STYLE = "mt-4 min-h-0 flex-1 overflow-hidden";
 export const SHEET_STYLE = "ruled font-diary h-full overflow-hidden border-l-2 border-orange pl-4 text-lg";
-export const CONTENT_STYLE = "h-full columns-1 [column-fill:auto] orphans-1 widows-1 whitespace-pre-wrap wrap-anywhere";
+export const CONTENT_STYLE = "h-full [column-fill:auto] orphans-1 widows-1 whitespace-pre-wrap wrap-anywhere";
 export const PAGER_STYLE = "mt-4 flex items-center justify-between gap-2 text-sm text-faded";
 export const PAGER_BUTTON_STYLE =
   "cursor-pointer rounded px-3 py-2 hover:text-ember disabled:cursor-default disabled:opacity-30";
