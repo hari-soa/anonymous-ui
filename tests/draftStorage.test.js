@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { clearDraft, loadDraft, saveDraft } from "../src/lib/draftStorage";
+import { clearDraft, loadDraft, saveDraft } from "../src/utils/draftStorage";
 
 describe("draft storage", () => {
   beforeEach(() => localStorage.clear());
