@@ -10,6 +10,12 @@ const MELODY = [
   [698.46, 880, 1046.5, 880],
   [783.99, 587.33, 493.88, 587.33],
 ];
+const BACKGROUND = [
+  [130.81, 196],
+  [110, 164.81],
+  [87.31, 130.81],
+  [98, 146.83],
+];
 const BAR_SECONDS = 6;
 const BEAT_SECONDS = BAR_SECONDS / 4;
 
@@ -24,6 +30,33 @@ const playTone = (context, output, { frequency, start, attack, length, level }) 
   oscillator.connect(volume).connect(output);
   oscillator.start(start);
   oscillator.stop(start + length);
+};
+
+const playBackground = (context, output, frequencies, start) => {
+  const filter = context.createBiquadFilter();
+  const volume = context.createGain();
+  const end = start + BAR_SECONDS + 1.5;
+
+  filter.type = "lowpass";
+  filter.frequency.value = 600;
+  volume.gain.setValueAtTime(0, start);
+  volume.gain.linearRampToValueAtTime(0.035, start + 1.5);
+  volume.gain.setValueAtTime(0.035, start + BAR_SECONDS);
+  volume.gain.linearRampToValueAtTime(0, end);
+  filter.connect(volume).connect(output);
+
+  frequencies.forEach((frequency) =>
+    [-4, 4].forEach((detune) => {
+      const oscillator = context.createOscillator();
+
+      oscillator.type = "triangle";
+      oscillator.frequency.value = frequency;
+      oscillator.detune.value = detune;
+      oscillator.connect(filter);
+      oscillator.start(start);
+      oscillator.stop(end);
+    }),
+  );
 };
 
 export const createOutput = (context) => {
@@ -43,6 +76,7 @@ export const createOutput = (context) => {
 export const playBar = (context, output, bar, start) => {
   const index = bar % CHORDS.length;
 
+  playBackground(context, output, BACKGROUND[index], start);
   CHORDS[index].forEach((frequency) =>
     playTone(context, output, {
       frequency,
