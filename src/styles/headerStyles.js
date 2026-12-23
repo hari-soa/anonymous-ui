@@ -1,4 +1,6 @@
-export const HEADER_STYLE = "mb-8 text-center";
-export const LOGO_STYLE = "mx-auto h-auto w-40";
-export const TITLE_STYLE = "font-title text-ember text-4xl font-semibold tracking-wide sm:text-5xl";
-export const SUBTITLE_STYLE = "mx-auto mt-3 max-w-md italic text-faded";
+export const HEADER_STYLE =
+  "mb-10 flex flex-col items-center text-center lg:flex-row lg:justify-center lg:gap-10 lg:text-left";
+export const LOGO_STYLE = "h-auto w-40 lg:w-56";
+export const TEXT_STYLE = "max-w-md";
+export const TITLE_STYLE = "font-title text-ember text-5xl lg:text-7xl";
+export const SUBTITLE_STYLE = "mt-3 italic text-faded lg:text-lg";
