@@ -1,7 +1,7 @@
 # anonymous-ui
 
 **Anonymous** is a public journal where anyone can write and everyone can read.
-The API lives in [anonymous](https://github.com/hari-soa/anonymous).
+The API lives in [ghosary](https://github.com/hari-soa/ghosary).
 
 ## The idea
 
