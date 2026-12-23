@@ -1,6 +1,7 @@
 export const LAYOUT_BODY_STYLE = "min-h-dvh antialiased";
 
 export const PAGE_HEADER_STYLE = "mb-10 text-center";
+export const PAGE_LOGO_STYLE = "mx-auto h-auto w-56 max-w-full";
 export const PAGE_TITLE_STYLE = "font-title text-5xl font-semibold tracking-wide sm:text-6xl";
 export const PAGE_SUBTITLE_STYLE = "mx-auto mt-3 max-w-md italic text-faded";
 export const PAGE_MAIN_STYLE = "mx-auto w-full max-w-2xl px-4 pb-32 pt-10 sm:px-6 sm:pt-16";
