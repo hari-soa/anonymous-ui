@@ -28,7 +28,7 @@ You may delete what you write as long as it is not published. Once published, it
 - A card for each entry, opened with a button to read it whole
 - Long entries that turn into pages, written like a real diary
 - A gentle quote under every month
-- An autumn tree with falling leaves, and a calm sound you can switch on
+- An autumn tree with falling leaves, and a soft melody you can switch off
 - A sign of life while the page, the journal or your publication is loading
 - A draft that waits on your device until you publish or delete it
 - A place for every language
