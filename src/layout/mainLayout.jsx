@@ -19,7 +19,7 @@ const MainLayout = ({ children }) => (
       <link rel="icon" href={icon.src} />
       <link rel="apple-touch-icon" href={appleIcon.src} />
       <link rel="manifest" href="/manifest.webmanifest" />
-      <meta name="theme-color" content="#f7b47e" />
+      <meta name="theme-color" content="#f5a05c" />
     </Head>
     <PageLoader />
     <Scenery />

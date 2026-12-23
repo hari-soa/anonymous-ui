@@ -15,13 +15,13 @@
     }
   }
 
-  --color-paper: #f9f0df;
-  --color-sheet: #fffaf0;
-  --color-ink: #33231a;
-  --color-faded: #75604f;
-  --color-rule: #f1dcc0;
-  --color-ember: #a94e17;
-  --color-orange: #f7b47e;
+  --color-paper: #fbe7cc;
+  --color-sheet: #fff2df;
+  --color-ink: #3b1f12;
+  --color-faded: #7c5038;
+  --color-rule: #f2d2ab;
+  --color-ember: #a63f0c;
+  --color-orange: #f5a05c;
   --font-title: "Dancing Script", "Segoe Script", cursive;
   --font-diary: "Kalam", "Segoe Print", cursive;
   --font-body: "Lora", Georgia, serif;
