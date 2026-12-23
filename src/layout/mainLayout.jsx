@@ -1,6 +1,7 @@
 import Head from "next/head";
 import PageLoader from "../components/pageLoader";
 import Scenery from "../components/scenery";
+import SoundButton from "../components/soundButton";
 import WhyGhosary from "../components/whyGhosary";
 import appleIcon from "../icons/appleIcon.png";
 import icon from "../icons/icon.png";
@@ -21,6 +22,7 @@ const MainLayout = ({ children }) => (
     <PageLoader />
     <Scenery />
     <WhyGhosary />
+    <SoundButton />
     <div className={PAGE_STYLE}>
       <main className={MAIN_STYLE}>{children}</main>
     </div>
