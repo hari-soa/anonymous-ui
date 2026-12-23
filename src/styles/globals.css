@@ -8,9 +8,10 @@
   --color-rule: #f1dcc0;
   --color-ember: #a94e17;
   --color-orange: #f7b47e;
-  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Dancing Script", "Segoe Script", cursive;
+  --font-diary: "Kalam", "Segoe Print", cursive;
   --font-body: "Lora", Georgia, serif;
-  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-hand: "Kalam", "Segoe Print", cursive;
 }
 
 body {

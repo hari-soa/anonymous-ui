@@ -1,7 +1,7 @@
-import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/dancing-script/700.css";
+import "@fontsource/kalam/400.css";
 import "@fontsource/lora/400.css";
 import "@fontsource/lora/400-italic.css";
-import "@fontsource/caveat/500.css";
 import MainLayout from "../layout/mainLayout";
 import "../styles/globals.css";
 
