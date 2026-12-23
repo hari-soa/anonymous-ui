@@ -3,6 +3,9 @@ import "@fontsource/lora/400.css";
 import "@fontsource/lora/400-italic.css";
 import "@fontsource/caveat/500.css";
 import "./globals.css";
+import {
+  LAYOUT_BODY_STYLE,
+} from "../styles/styles";
 
 export const metadata = {
   title: "Anonymous · A public journal",
@@ -12,7 +15,7 @@ export const metadata = {
 
 const RootLayout = ({ children }) => (
   <html lang="en">
-    <body className="min-h-dvh antialiased">{children}</body>
+    <body className={LAYOUT_BODY_STYLE}>{children}</body>
   </html>
 );
 

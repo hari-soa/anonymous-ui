@@ -5,12 +5,12 @@ import { fetchEntries } from "../lib/entriesApi";
 import { groupByMonth } from "../lib/groupByMonth";
 import MonthSection from "./monthSection";
 import WritingSheet from "./writingSheet";
-
-const NOTICE_STYLE = "py-10 text-center italic text-faded";
-const SECONDARY_STYLE =
-  "mx-auto block cursor-pointer rounded-full border border-faded/40 px-6 py-2.5 hover:border-ribbon hover:text-ribbon disabled:opacity-40";
-const WRITE_STYLE =
-  "fixed bottom-5 right-5 z-20 cursor-pointer rounded-full bg-ribbon px-7 py-4 text-sheet shadow-lg hover:brightness-110 sm:bottom-8 sm:right-8";
+import {
+  JOURNAL_ERROR_STYLE,
+  JOURNAL_NOTICE_STYLE,
+  JOURNAL_SECONDARY_STYLE,
+  JOURNAL_WRITE_STYLE,
+} from "../styles/styles";
 
 const Journal = () => {
   const [entries, setEntries] = useState([]);
@@ -63,21 +63,21 @@ const Journal = () => {
         <MonthSection key={month.key} month={month} />
       ))}
       {isEmpty && (
-        <p className={NOTICE_STYLE}>The first page is still blank.</p>
+        <p className={JOURNAL_NOTICE_STYLE}>The first page is still blank.</p>
       )}
       {isLoading && (
-        <p className={NOTICE_STYLE} role="status">
+        <p className={JOURNAL_NOTICE_STYLE} role="status">
           Opening the journal… this can take a minute after a quiet moment.
         </p>
       )}
       {hasFailed && (
-        <div className={NOTICE_STYLE}>
-          <p role="alert" className="mb-4">
+        <div className={JOURNAL_NOTICE_STYLE}>
+          <p role="alert" className={JOURNAL_ERROR_STYLE}>
             The journal cannot be reached right now.
           </p>
           <button
             type="button"
-            className={SECONDARY_STYLE}
+            className={JOURNAL_SECONDARY_STYLE}
             onClick={() => loadEntries(nextCursor)}
           >
             Try again
@@ -87,7 +87,7 @@ const Journal = () => {
       {!isLoading && !hasFailed && nextCursor !== null && (
         <button
           type="button"
-          className={SECONDARY_STYLE}
+          className={JOURNAL_SECONDARY_STYLE}
           onClick={() => loadEntries(nextCursor)}
         >
           Turn to older pages
@@ -95,7 +95,7 @@ const Journal = () => {
       )}
       <button
         type="button"
-        className={WRITE_STYLE}
+        className={JOURNAL_WRITE_STYLE}
         onClick={() => setIsWriting(true)}
       >
         ✎ Write

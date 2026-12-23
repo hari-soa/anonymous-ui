@@ -2,20 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { clearDraft, loadDraft, saveDraft } from "../lib/draftStorage";
 import { publishEntry } from "../lib/entriesApi";
 import { TITLE_MAX_LENGTH } from "../lib/entry";
-
-const DIALOG_STYLE =
-  "m-auto h-dvh max-h-none w-full max-w-none bg-sheet text-ink backdrop:bg-ink/50 sm:h-[85dvh] sm:max-w-2xl sm:rounded-lg sm:shadow-2xl";
-const FORM_STYLE = "flex h-full flex-col gap-3 p-5 sm:p-8";
-const TOP_BAR_STYLE = "flex items-center justify-between text-sm text-faded";
-const TITLE_STYLE =
-  "font-title w-full border-b border-rule bg-transparent pb-2 text-3xl font-semibold outline-none placeholder:text-faded/60 focus:border-ribbon";
-const CONTENT_STYLE =
-  "ruled min-h-0 w-full flex-1 resize-none bg-transparent outline-none placeholder:italic placeholder:text-faded/60";
-const ACTIONS_STYLE = "flex flex-wrap items-center justify-end gap-3";
-const LINK_STYLE = "cursor-pointer rounded px-2 py-2 hover:text-ribbon";
-const PRIMARY_STYLE =
-  "cursor-pointer rounded-full bg-ribbon px-6 py-2.5 text-sheet hover:brightness-110 disabled:cursor-default disabled:opacity-40";
-const QUESTION_STYLE = "mr-auto text-sm";
+import {
+  SHEET_ACTIONS_STYLE,
+  SHEET_CONTENT_STYLE,
+  SHEET_DELETE_STYLE,
+  SHEET_DIALOG_STYLE,
+  SHEET_ERROR_STYLE,
+  SHEET_FORM_STYLE,
+  SHEET_LINK_STYLE,
+  SHEET_PRIMARY_STYLE,
+  SHEET_QUESTION_STYLE,
+  SHEET_TITLE_STYLE,
+  SHEET_TOP_BAR_STYLE,
+} from "../styles/styles";
 
 const WritingSheet = ({ onClose, onPublished }) => {
   const dialogRef = useRef(null);
@@ -71,17 +70,17 @@ const WritingSheet = ({ onClose, onPublished }) => {
   return (
     <dialog
       ref={dialogRef}
-      className={DIALOG_STYLE}
+      className={SHEET_DIALOG_STYLE}
       onCancel={(event) => isPublishing && event.preventDefault()}
       onClose={onClose}
       aria-label="New entry"
     >
-      <form className={FORM_STYLE} onSubmit={askToPublish}>
-        <div className={TOP_BAR_STYLE}>
+      <form className={SHEET_FORM_STYLE} onSubmit={askToPublish}>
+        <div className={SHEET_TOP_BAR_STYLE}>
           <span>Your draft is kept on this device</span>
           <button
             type="button"
-            className={LINK_STYLE}
+            className={SHEET_LINK_STYLE}
             disabled={isPublishing}
             onClick={onClose}
           >
@@ -89,7 +88,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
           </button>
         </div>
         <input
-          className={TITLE_STYLE}
+          className={SHEET_TITLE_STYLE}
           aria-label="Title"
           placeholder="Title"
           dir="auto"
@@ -99,7 +98,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
           onChange={(event) => updateDraft({ title: event.target.value })}
         />
         <textarea
-          className={CONTENT_STYLE}
+          className={SHEET_CONTENT_STYLE}
           aria-label="Your thoughts"
           placeholder="Dear journal…"
           dir="auto"
@@ -108,17 +107,17 @@ const WritingSheet = ({ onClose, onPublished }) => {
           onChange={(event) => updateDraft({ content: event.target.value })}
         />
         {errorMessage && (
-          <p role="alert" className="text-sm text-ribbon">
+          <p role="alert" className={SHEET_ERROR_STYLE}>
             {errorMessage}
           </p>
         )}
-        <div className={ACTIONS_STYLE}>
+        <div className={SHEET_ACTIONS_STYLE}>
           {confirmation === null && (
             <>
               {hasText && (
                 <button
                   type="button"
-                  className={`${LINK_STYLE} mr-auto`}
+                  className={SHEET_DELETE_STYLE}
                   onClick={() => setConfirmation("discard")}
                 >
                   Delete draft
@@ -126,7 +125,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
               )}
               <button
                 type="submit"
-                className={PRIMARY_STYLE}
+                className={SHEET_PRIMARY_STYLE}
                 disabled={!isReady}
               >
                 Publish
@@ -135,13 +134,13 @@ const WritingSheet = ({ onClose, onPublished }) => {
           )}
           {confirmation === "publish" && (
             <>
-              <p className={QUESTION_STYLE}>
+              <p className={SHEET_QUESTION_STYLE}>
                 Everyone will be able to read this. It can never be edited or
                 deleted.
               </p>
               <button
                 type="button"
-                className={LINK_STYLE}
+                className={SHEET_LINK_STYLE}
                 disabled={isPublishing}
                 onClick={() => setConfirmation(null)}
               >
@@ -149,7 +148,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
               </button>
               <button
                 type="button"
-                className={PRIMARY_STYLE}
+                className={SHEET_PRIMARY_STYLE}
                 disabled={isPublishing}
                 onClick={publish}
               >
@@ -159,15 +158,15 @@ const WritingSheet = ({ onClose, onPublished }) => {
           )}
           {confirmation === "discard" && (
             <>
-              <p className={QUESTION_STYLE}>Delete this draft?</p>
+              <p className={SHEET_QUESTION_STYLE}>Delete this draft?</p>
               <button
                 type="button"
-                className={LINK_STYLE}
+                className={SHEET_LINK_STYLE}
                 onClick={() => setConfirmation(null)}
               >
                 Keep it
               </button>
-              <button type="button" className={PRIMARY_STYLE} onClick={discard}>
+              <button type="button" className={SHEET_PRIMARY_STYLE} onClick={discard}>
                 Delete
               </button>
             </>
