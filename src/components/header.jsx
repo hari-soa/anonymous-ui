@@ -15,7 +15,7 @@ const Header = () => (
       alt="A little ghost writing in a journal"
       preload
     />
-    <h1 className={TITLE_STYLE}>Anonymous</h1>
+    <h1 className={TITLE_STYLE}>Ghosary</h1>
     <p className={SUBTITLE_STYLE}>
       A public journal. No name, no account, only what you feel.
     </p>
