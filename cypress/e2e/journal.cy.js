@@ -1,5 +1,5 @@
 const entry = {
-  id: 1,
+  id: 5,
   title: "Night bus",
   content: "The city looked kinder.",
   createdAt: "2026-12-07T20:12:00.000Z",
@@ -21,7 +21,7 @@ describe("Ghosary", () => {
   it("publishes a new entry", () => {
     cy.intercept("POST", "/api/entries", {
       statusCode: 201,
-      body: { ...entry, id: 2, title: "A quiet day" },
+      body: { ...entry, id: 6, title: "A quiet day" },
     }).as("publish");
 
     cy.contains("button", "Write").click();
