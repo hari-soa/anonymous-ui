@@ -1,52 +1,94 @@
-const NOTES = [261.63, 293.66, 329.63, 392, 440, 523.25];
+const CHORDS = [
+  [261.63, 329.63, 392],
+  [220, 261.63, 329.63],
+  [174.61, 220, 261.63],
+  [196, 246.94, 293.66],
+];
+const MELODY = [
+  [659.25, 783.99, 1046.5, 783.99],
+  [880, 659.25, 523.25, 659.25],
+  [698.46, 880, 1046.5, 880],
+  [783.99, 587.33, 493.88, 587.33],
+];
+const BAR_SECONDS = 6;
+const BEAT_SECONDS = BAR_SECONDS / 4;
 
-const createWind = (context) => {
-  const buffer = context.createBuffer(1, context.sampleRate * 4, context.sampleRate);
-  const data = buffer.getChannelData(0);
-  let last = 0;
-
-  for (let index = 0; index < data.length; index += 1) {
-    last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-    data[index] = last * 3;
-  }
-
-  const source = context.createBufferSource();
-  const filter = context.createBiquadFilter();
-  const volume = context.createGain();
-
-  source.buffer = buffer;
-  source.loop = true;
-  filter.type = "lowpass";
-  filter.frequency.value = 500;
-  volume.gain.value = 0.08;
-  source.connect(filter).connect(volume).connect(context.destination);
-  source.start();
-};
-
-const playNote = (context) => {
+const playTone = (context, output, { frequency, start, attack, length, level }) => {
   const oscillator = context.createOscillator();
   const volume = context.createGain();
-  const now = context.currentTime;
 
-  oscillator.frequency.value = NOTES[Math.floor(Math.random() * NOTES.length)];
-  volume.gain.setValueAtTime(0, now);
-  volume.gain.linearRampToValueAtTime(0.05, now + 0.3);
-  volume.gain.exponentialRampToValueAtTime(0.001, now + 4);
-  oscillator.connect(volume).connect(context.destination);
-  oscillator.start(now);
-  oscillator.stop(now + 4);
+  oscillator.frequency.value = frequency;
+  volume.gain.setValueAtTime(0, start);
+  volume.gain.linearRampToValueAtTime(level, start + attack);
+  volume.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  oscillator.connect(volume).connect(output);
+  oscillator.start(start);
+  oscillator.stop(start + length);
+};
+
+export const createOutput = (context) => {
+  const output = context.createGain();
+  const delay = context.createDelay();
+  const echo = context.createGain();
+
+  delay.delayTime.value = 0.45;
+  echo.gain.value = 0.3;
+  output.connect(context.destination);
+  output.connect(delay).connect(echo).connect(delay);
+  echo.connect(context.destination);
+
+  return output;
+};
+
+export const playBar = (context, output, bar, start) => {
+  const index = bar % CHORDS.length;
+
+  CHORDS[index].forEach((frequency) =>
+    playTone(context, output, {
+      frequency,
+      start,
+      attack: 2,
+      length: BAR_SECONDS + 1,
+      level: 0.035,
+    }),
+  );
+  MELODY[index].forEach((frequency, beat) =>
+    playTone(context, output, {
+      frequency,
+      start: start + beat * BEAT_SECONDS,
+      attack: 0.02,
+      length: 2.5,
+      level: 0.06,
+    }),
+  );
 };
 
 export const startCalmSound = () => {
+  if (!window.AudioContext) return null;
+
   const context = new AudioContext();
+  const output = createOutput(context);
+  let bar = 0;
+  let nextStart = 0;
 
-  createWind(context);
-  playNote(context);
+  const schedule = () => {
+    if (context.state !== "running" || context.currentTime < nextStart - 1) return;
 
-  const timer = setInterval(() => playNote(context), 3500);
+    const start = Math.max(nextStart, context.currentTime + 0.1);
 
-  return () => {
-    clearInterval(timer);
-    context.close();
+    playBar(context, output, bar, start);
+    bar += 1;
+    nextStart = start + BAR_SECONDS;
+  };
+
+  const timer = setInterval(schedule, 250);
+
+  return {
+    isRunning: () => context.state === "running",
+    resume: () => context.resume().then(schedule),
+    stop: () => {
+      clearInterval(timer);
+      context.close();
+    },
   };
 };
