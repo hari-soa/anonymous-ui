@@ -1,15 +1,16 @@
 import Journal from "../components/journal";
-
-const HEADER_STYLE = "mb-10 text-center";
-const TITLE_STYLE =
-  "font-title text-5xl font-semibold tracking-wide sm:text-6xl";
-const SUBTITLE_STYLE = "mx-auto mt-3 max-w-md italic text-faded";
+import {
+  PAGE_HEADER_STYLE,
+  PAGE_MAIN_STYLE,
+  PAGE_SUBTITLE_STYLE,
+  PAGE_TITLE_STYLE,
+} from "../styles/styles";
 
 const HomePage = () => (
-  <main className="mx-auto w-full max-w-2xl px-4 pb-32 pt-10 sm:px-6 sm:pt-16">
-    <header className={HEADER_STYLE}>
-      <h1 className={TITLE_STYLE}>Anonymous</h1>
-      <p className={SUBTITLE_STYLE}>
+  <main className={PAGE_MAIN_STYLE}>
+    <header className={PAGE_HEADER_STYLE}>
+      <h1 className={PAGE_TITLE_STYLE}>Anonymous</h1>
+      <p className={PAGE_SUBTITLE_STYLE}>
         A public journal. No name, no account, only what you feel.
       </p>
     </header>
