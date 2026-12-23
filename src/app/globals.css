@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4eee2;
+  --color-sheet: #fffcf5;
+  --color-ink: #2d2a32;
+  --color-faded: #6d665f;
+  --color-rule: #e6dcc8;
+  --color-ribbon: #8a3b41;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.ruled {
+  line-height: 2rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(2rem - 1px),
+    var(--color-rule) calc(2rem - 1px) 2rem
+  );
+  background-attachment: local;
+}
