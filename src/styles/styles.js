@@ -1,10 +1,10 @@
 export const LAYOUT_BODY_STYLE = "min-h-dvh antialiased";
 
-export const PAGE_HEADER_STYLE = "mb-10 text-center";
-export const PAGE_LOGO_STYLE = "mx-auto h-auto w-56 max-w-full";
-export const PAGE_TITLE_STYLE = "font-title text-5xl font-semibold tracking-wide sm:text-6xl";
+export const PAGE_HEADER_STYLE = "mb-8 text-center lg:sticky lg:top-8 lg:mb-0";
+export const PAGE_LOGO_STYLE = "mx-auto h-auto w-56 max-w-full lg:w-full";
+export const PAGE_TITLE_STYLE = "font-title text-5xl font-semibold tracking-wide lg:text-4xl xl:text-5xl";
 export const PAGE_SUBTITLE_STYLE = "mx-auto mt-3 max-w-md italic text-faded";
-export const PAGE_MAIN_STYLE = "mx-auto w-full max-w-2xl px-4 pb-32 pt-10 sm:px-6 sm:pt-16";
+export const PAGE_MAIN_STYLE = "mx-auto w-full px-5 pb-32 pt-8 sm:max-w-[70%] sm:px-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] lg:items-start lg:gap-10 lg:pt-12";
 
 export const JOURNAL_NOTICE_STYLE = "py-10 text-center italic text-faded";
 export const JOURNAL_SECONDARY_STYLE = "mx-auto block cursor-pointer rounded-full border border-faded/40 px-6 py-2.5 hover:border-clay hover:text-clay disabled:opacity-40";
