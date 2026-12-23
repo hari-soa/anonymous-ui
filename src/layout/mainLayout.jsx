@@ -1,5 +1,6 @@
 import Head from "next/head";
 import PageLoader from "../components/pageLoader";
+import Scenery from "../components/scenery";
 import WhyGhosary from "../components/whyGhosary";
 import appleIcon from "../icons/appleIcon.png";
 import icon from "../icons/icon.png";
@@ -18,6 +19,7 @@ const MainLayout = ({ children }) => (
       <link rel="apple-touch-icon" href={appleIcon.src} />
     </Head>
     <PageLoader />
+    <Scenery />
     <WhyGhosary />
     <div className={PAGE_STYLE}>
       <main className={MAIN_STYLE}>{children}</main>
