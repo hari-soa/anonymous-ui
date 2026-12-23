@@ -95,4 +95,19 @@ describe("Journal", () => {
     expect(localStorage.getItem("anonymousDraft")).toBeNull();
     expect(screen.queryByLabelText("Title")).toBeNull();
   });
+
+  it("opens the whole entry with the read button", async () => {
+    const content = "First line\n".repeat(30) + "The very end";
+    fetchMock.mockReturnValueOnce(
+      respondWith({ entries: [{ ...ENTRY, content }], nextCursor: null }),
+    );
+    render(<Journal />);
+
+    fireEvent.click(await screen.findByText("Read"));
+    fireEvent.click(screen.getByText("Next →"));
+
+    expect(screen.getByText("Page 2 of 2")).toBeTruthy();
+    fireEvent.click(screen.getByText("Close"));
+    expect(screen.queryByText("Page 2 of 2")).toBeNull();
+  });
 });

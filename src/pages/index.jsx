@@ -4,9 +4,7 @@ import Journal from "../components/journal";
 const HomePage = () => (
   <>
     <Header />
-    <div>
-      <Journal />
-    </div>
+    <Journal />
   </>
 );
 
