@@ -1,6 +1,7 @@
-export const CARD_STYLE = "rounded-2xl border-2 border-ink bg-sheet px-5 py-6 shadow-[5px_5px_0_var(--color-rule)] sm:px-9 sm:py-8";
-export const DATE_STYLE = "font-hand text-xl text-clay";
-export const TITLE_STYLE = "font-title mt-1 text-3xl font-semibold wrap-anywhere";
-export const CONTENT_STYLE = "ruled mt-4 whitespace-pre-wrap wrap-anywhere";
-export const PAGER_STYLE = "mt-4 flex items-center justify-between gap-2 text-sm text-faded";
-export const PAGER_BUTTON_STYLE = "cursor-pointer rounded px-3 py-2 hover:text-clay disabled:cursor-default disabled:opacity-30";
+export const CARD_STYLE =
+  "flex min-w-0 flex-col rounded-2xl border-2 border-ink bg-sheet p-4 shadow-[4px_4px_0_var(--color-rule)]";
+export const DATE_STYLE = "font-hand text-lg text-clay";
+export const TITLE_STYLE = "font-title truncate text-xl font-semibold";
+export const EXCERPT_STYLE = "mt-2 line-clamp-2 h-12 text-sm leading-6 text-faded wrap-anywhere";
+export const READ_STYLE =
+  "mt-3 cursor-pointer self-start rounded-full border-2 border-ink px-4 py-1 text-sm hover:bg-olive hover:text-sheet";
