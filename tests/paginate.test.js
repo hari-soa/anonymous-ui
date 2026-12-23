@@ -3,7 +3,7 @@ import {
   CHARACTERS_PER_LINE,
   LINES_PER_PAGE,
   paginate,
-} from "../src/lib/paginate";
+} from "../src/utils/paginate";
 
 describe("paginate", () => {
   it("keeps a short text on one page", () => {

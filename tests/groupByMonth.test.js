@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByMonth } from "../src/lib/groupByMonth";
+import { groupByMonth } from "../src/utils/groupByMonth";
 
 const createEntry = (id, createdAt) => ({
   id,
