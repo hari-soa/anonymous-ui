@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { paginate } from "../lib/paginate";
-
-const CARD_STYLE =
-  "rounded-md border border-rule bg-sheet px-5 py-6 shadow-sm sm:px-9 sm:py-8";
-const DATE_STYLE = "font-hand text-xl text-ribbon";
-const TITLE_STYLE = "font-title mt-1 text-3xl font-semibold wrap-anywhere";
-const CONTENT_STYLE = "ruled mt-4 whitespace-pre-wrap wrap-anywhere";
-const PAGER_STYLE =
-  "mt-4 flex items-center justify-between gap-2 text-sm text-faded";
-const PAGER_BUTTON_STYLE =
-  "cursor-pointer rounded px-3 py-2 hover:text-ribbon disabled:cursor-default disabled:opacity-30";
+import {
+  ENTRY_CARD_STYLE,
+  ENTRY_CONTENT_STYLE,
+  ENTRY_DATE_STYLE,
+  ENTRY_PAGER_BUTTON_STYLE,
+  ENTRY_PAGER_STYLE,
+  ENTRY_TITLE_STYLE,
+} from "../styles/styles";
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
   weekday: "long",
@@ -24,21 +22,21 @@ const EntryCard = ({ entry }) => {
   const pages = paginate(entry.content);
 
   return (
-    <article className={CARD_STYLE}>
-      <time className={DATE_STYLE} dateTime={entry.createdAt}>
+    <article className={ENTRY_CARD_STYLE}>
+      <time className={ENTRY_DATE_STYLE} dateTime={entry.createdAt}>
         {DATE_FORMAT.format(new Date(entry.createdAt))}
       </time>
-      <h3 className={TITLE_STYLE} dir="auto">
+      <h3 className={ENTRY_TITLE_STYLE} dir="auto">
         {entry.title}
       </h3>
-      <p className={CONTENT_STYLE} dir="auto">
+      <p className={ENTRY_CONTENT_STYLE} dir="auto">
         {pages[pageIndex]}
       </p>
       {pages.length > 1 && (
-        <nav className={PAGER_STYLE} aria-label={`Pages of ${entry.title}`}>
+        <nav className={ENTRY_PAGER_STYLE} aria-label={`Pages of ${entry.title}`}>
           <button
             type="button"
-            className={PAGER_BUTTON_STYLE}
+            className={ENTRY_PAGER_BUTTON_STYLE}
             disabled={pageIndex === 0}
             onClick={() => setPageIndex(pageIndex - 1)}
           >
@@ -49,7 +47,7 @@ const EntryCard = ({ entry }) => {
           </span>
           <button
             type="button"
-            className={PAGER_BUTTON_STYLE}
+            className={ENTRY_PAGER_BUTTON_STYLE}
             disabled={pageIndex === pages.length - 1}
             onClick={() => setPageIndex(pageIndex + 1)}
           >
