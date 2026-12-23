@@ -13,7 +13,6 @@ const PinnedCard = ({ entry }) => {
 
   return (
     <article className={CARD_STYLE} aria-label="Pinned entry">
-      <span aria-hidden="true">📌</span>
       <div className={TEXT_STYLE}>
         <h2 className={TITLE_STYLE} dir="auto">
           {entry.title}
