@@ -43,3 +43,13 @@ body {
   );
   background-attachment: local;
 }
+
+html,
+dialog,
+aside {
+  scrollbar-width: none;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
