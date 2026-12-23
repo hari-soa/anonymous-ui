@@ -1,6 +1,20 @@
 @import "tailwindcss";
 
 @theme {
+  --animate-fall: fall 15s linear infinite;
+
+  @keyframes fall {
+    0% {
+      transform: translate(0, -10vh) rotate(0deg);
+    }
+    50% {
+      transform: translate(-8vw, 50vh) rotate(200deg);
+    }
+    100% {
+      transform: translate(-3vw, 110vh) rotate(400deg);
+    }
+  }
+
   --color-paper: #f9f0df;
   --color-sheet: #fffaf0;
   --color-ink: #33231a;
