@@ -19,7 +19,7 @@ import {
 const WritingModal = ({ onClose, onPublished }) => {
   const dialogRef = useRef(null);
   const [draft, setDraft] = useState(loadDraft);
-  const [confirmation, setConfirmation] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -35,16 +35,14 @@ const WritingModal = ({ onClose, onPublished }) => {
 
     setDraft(nextDraft);
     saveDraft(nextDraft);
-    setConfirmation(null);
+    setIsDeleting(false);
   };
 
-  const askToPublish = (event) => {
+  const publish = async (event) => {
     event.preventDefault();
 
-    if (isReady) setConfirmation("publish");
-  };
+    if (!isReady || isPublishing) return;
 
-  const publish = async () => {
     setIsPublishing(true);
     setErrorMessage("");
 
@@ -57,9 +55,12 @@ const WritingModal = ({ onClose, onPublished }) => {
       setErrorMessage(
         error instanceof Error ? error.message : "Publishing failed",
       );
-      setConfirmation(null);
       setIsPublishing(false);
     }
+  };
+
+  const ignoreEnter = (event) => {
+    if (event.key === "Enter") event.preventDefault();
   };
 
   const discard = () => {
@@ -75,7 +76,7 @@ const WritingModal = ({ onClose, onPublished }) => {
       onClose={onClose}
       aria-label="New entry"
     >
-      <form className={FORM_STYLE} onSubmit={askToPublish}>
+      <form className={FORM_STYLE} onSubmit={publish}>
         <div className={TOP_BAR_STYLE}>
           <span>Your draft is kept on this device</span>
           <button
@@ -95,6 +96,7 @@ const WritingModal = ({ onClose, onPublished }) => {
           maxLength={TITLE_MAX_LENGTH}
           readOnly={isPublishing}
           value={draft.title}
+          onKeyDown={ignoreEnter}
           onChange={(event) => updateDraft({ title: event.target.value })}
         />
         <textarea
@@ -112,13 +114,14 @@ const WritingModal = ({ onClose, onPublished }) => {
           </p>
         )}
         <div className={ACTIONS_STYLE}>
-          {confirmation === null && (
+          {!isDeleting && (
             <>
               {hasText && (
                 <button
                   type="button"
                   className={DELETE_STYLE}
-                  onClick={() => setConfirmation("discard")}
+                  disabled={isPublishing}
+                  onClick={() => setIsDeleting(true)}
                 >
                   Delete draft
                 </button>
@@ -126,43 +129,19 @@ const WritingModal = ({ onClose, onPublished }) => {
               <button
                 type="submit"
                 className={PRIMARY_STYLE}
-                disabled={!isReady}
+                disabled={!isReady || isPublishing}
               >
-                Publish
+                {isPublishing ? "Publishing…" : "Publish"}
               </button>
             </>
           )}
-          {confirmation === "publish" && (
-            <>
-              <p className={QUESTION_STYLE}>
-                Everyone will be able to read this. It can never be edited or
-                deleted.
-              </p>
-              <button
-                type="button"
-                className={LINK_STYLE}
-                disabled={isPublishing}
-                onClick={() => setConfirmation(null)}
-              >
-                Keep writing
-              </button>
-              <button
-                type="button"
-                className={PRIMARY_STYLE}
-                disabled={isPublishing}
-                onClick={publish}
-              >
-                {isPublishing ? "Publishing…" : "Publish forever"}
-              </button>
-            </>
-          )}
-          {confirmation === "discard" && (
+          {isDeleting && (
             <>
               <p className={QUESTION_STYLE}>Delete this draft?</p>
               <button
                 type="button"
                 className={LINK_STYLE}
-                onClick={() => setConfirmation(null)}
+                onClick={() => setIsDeleting(false)}
               >
                 Keep it
               </button>
