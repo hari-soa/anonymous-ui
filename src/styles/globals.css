@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f7f0de;
-  --color-sheet: #fdf9ec;
-  --color-ink: #2b2118;
-  --color-faded: #6b5d49;
-  --color-rule: #e7dabb;
-  --color-clay: #9e4c34;
-  --color-olive: #6b6537;
-  --color-navy: #3d4f63;
+  --color-paper: #f9f0df;
+  --color-sheet: #fffaf0;
+  --color-ink: #33231a;
+  --color-faded: #75604f;
+  --color-rule: #f1dcc0;
+  --color-ember: #a94e17;
+  --color-orange: #f7b47e;
   --font-title: "Cormorant Garamond", Georgia, serif;
   --font-body: "Lora", Georgia, serif;
   --font-hand: "Caveat", "Segoe Print", cursive;
