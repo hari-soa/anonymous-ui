@@ -1,7 +1,8 @@
 import Head from "next/head";
+import WhyGhosary from "../components/whyGhosary";
 import appleIcon from "../icons/appleIcon.png";
 import icon from "../icons/icon.png";
-import { MAIN_STYLE } from "../styles/mainLayoutStyles";
+import { MAIN_STYLE, PAGE_STYLE } from "../styles/mainLayoutStyles";
 
 const DESCRIPTION =
   "Write your thoughts, stories and feelings freely. No name, no account.";
@@ -15,7 +16,10 @@ const MainLayout = ({ children }) => (
       <link rel="icon" href={icon.src} />
       <link rel="apple-touch-icon" href={appleIcon.src} />
     </Head>
-    <main className={MAIN_STYLE}>{children}</main>
+    <WhyGhosary />
+    <div className={PAGE_STYLE}>
+      <main className={MAIN_STYLE}>{children}</main>
+    </div>
   </>
 );
 
