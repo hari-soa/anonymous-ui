@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { fetchEntries } from "../utils/entriesApi";
 import { groupByMonth } from "../utils/groupByMonth";
+import LoadingCards from "./loadingCards";
 import MonthSection from "./monthSection";
+import Spinner from "./spinner";
 import WritingModal from "../modal/writingModal";
 import {
   ERROR_STYLE,
@@ -10,12 +12,15 @@ import {
   WRITE_STYLE,
 } from "../styles/journalStyles";
 
+const SLOW_CONNECTION_DELAY = 4000;
+
 const Journal = () => {
   const [entries, setEntries] = useState([]);
   const [nextCursor, setNextCursor] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasFailed, setHasFailed] = useState(false);
   const [isWriting, setIsWriting] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
 
   const loadEntries = async (before) => {
     setIsLoading(true);
@@ -44,6 +49,14 @@ const Journal = () => {
     loadEntries(null);
   }, []);
 
+  useEffect(() => {
+    if (!isLoading) return setIsSlow(false);
+
+    const timer = setTimeout(() => setIsSlow(true), SLOW_CONNECTION_DELAY);
+
+    return () => clearTimeout(timer);
+  }, [isLoading]);
+
   const addPublishedEntry = (entry) => {
     setEntries((current) => [
       entry,
@@ -63,9 +76,13 @@ const Journal = () => {
       {isEmpty && (
         <p className={NOTICE_STYLE}>The first page is still blank.</p>
       )}
+      {isLoading && entries.length === 0 && <LoadingCards />}
       {isLoading && (
         <p className={NOTICE_STYLE} role="status">
-          Opening the journal… this can take a minute after a quiet moment.
+          <Spinner />
+          {isSlow
+            ? "Waking up the ghost… this can take a minute."
+            : "Turning the pages…"}
         </p>
       )}
       {hasFailed && (
