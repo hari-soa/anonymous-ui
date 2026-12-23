@@ -24,7 +24,9 @@ const HomePage = () => (
         A public journal. No name, no account, only what you feel.
       </p>
     </header>
-    <Journal />
+    <div>
+      <Journal />
+    </div>
   </main>
 );
 
