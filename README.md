@@ -3,6 +3,19 @@
 **Ghosary** is a public journal where anyone can write and everyone can read.
 The API lives in [ghosary](https://github.com/hari-soa/ghosary).
 
+## Why Ghosary?
+
+Ghosary is **ghost** + **diary**.
+
+- **Ghost**, because nobody knows who wrote: it is completely anonymous.
+- **Ghost**, because we often become ghosts when we try to express ourselves, and few people listen.
+- **Ghost**, because it holds buried thoughts, emotions and feelings that everyone overlooks.
+- **Ghost**, because a ghost never interrupts: nobody replies, nobody judges out loud.
+- **Ghost**, because some words haunt us until we let them out.
+- **Diary**, because it is a personal journal, yet open to the public.
+- **Diary**, because today fades, and a page remembers.
+- **Diary**, because writing things down is often lighter than carrying them.
+
 ## The idea
 
 A quiet place to put down a story, a feeling or a thought, without a name and without an account.
@@ -13,7 +26,10 @@ You may delete what you write as long as it is not published. Once published, it
 
 - The newest thoughts first, gathered month by month
 - A card for each entry, opened with a button to read it whole
-- Long entries that turn into pages
+- Long entries that turn into pages, written like a real diary
+- A gentle quote under every month
+- An autumn tree with falling leaves, and a calm sound you can switch on
+- A sign of life while the page, the journal or your publication is loading
 - A draft that waits on your device until you publish or delete it
 - A place for every language
 - A layout made for phones, tablets and computers
@@ -25,3 +41,11 @@ You may delete what you write as long as it is not published. Once published, it
 | Browsing | Reading | Writing |
 | --- | --- | --- |
 | ![The cards on a phone](screenshots/mobile.png) | ![Reading an entry](screenshots/reading.png) | ![Writing a new entry](screenshots/writing.png) |
+
+## Safety
+
+No account and no name are asked for. Please do not write anything that identifies you or someone else.
+
+## Rights
+
+Copyright (c) 2026 Harisoa. All rights reserved. See [LICENSE](LICENSE).
