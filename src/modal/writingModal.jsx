@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { clearDraft, loadDraft, saveDraft } from "../lib/draftStorage";
-import { publishEntry } from "../lib/entriesApi";
-import { TITLE_MAX_LENGTH } from "../lib/entry";
+import { clearDraft, loadDraft, saveDraft } from "../utils/draftStorage";
+import { publishEntry } from "../utils/entriesApi";
+import { TITLE_MAX_LENGTH } from "../utils/entry";
 import {
-  SHEET_ACTIONS_STYLE,
-  SHEET_CONTENT_STYLE,
-  SHEET_DELETE_STYLE,
-  SHEET_DIALOG_STYLE,
-  SHEET_ERROR_STYLE,
-  SHEET_FORM_STYLE,
-  SHEET_LINK_STYLE,
-  SHEET_PRIMARY_STYLE,
-  SHEET_QUESTION_STYLE,
-  SHEET_TITLE_STYLE,
-  SHEET_TOP_BAR_STYLE,
-} from "../styles/styles";
+  ACTIONS_STYLE,
+  CONTENT_STYLE,
+  DELETE_STYLE,
+  DIALOG_STYLE,
+  ERROR_STYLE,
+  FORM_STYLE,
+  LINK_STYLE,
+  PRIMARY_STYLE,
+  QUESTION_STYLE,
+  TITLE_STYLE,
+  TOP_BAR_STYLE,
+} from "../styles/writingModalStyles";
 
-const WritingSheet = ({ onClose, onPublished }) => {
+const WritingModal = ({ onClose, onPublished }) => {
   const dialogRef = useRef(null);
   const [draft, setDraft] = useState(loadDraft);
   const [confirmation, setConfirmation] = useState(null);
@@ -70,17 +70,17 @@ const WritingSheet = ({ onClose, onPublished }) => {
   return (
     <dialog
       ref={dialogRef}
-      className={SHEET_DIALOG_STYLE}
+      className={DIALOG_STYLE}
       onCancel={(event) => isPublishing && event.preventDefault()}
       onClose={onClose}
       aria-label="New entry"
     >
-      <form className={SHEET_FORM_STYLE} onSubmit={askToPublish}>
-        <div className={SHEET_TOP_BAR_STYLE}>
+      <form className={FORM_STYLE} onSubmit={askToPublish}>
+        <div className={TOP_BAR_STYLE}>
           <span>Your draft is kept on this device</span>
           <button
             type="button"
-            className={SHEET_LINK_STYLE}
+            className={LINK_STYLE}
             disabled={isPublishing}
             onClick={onClose}
           >
@@ -88,7 +88,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
           </button>
         </div>
         <input
-          className={SHEET_TITLE_STYLE}
+          className={TITLE_STYLE}
           aria-label="Title"
           placeholder="Title"
           dir="auto"
@@ -98,7 +98,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
           onChange={(event) => updateDraft({ title: event.target.value })}
         />
         <textarea
-          className={SHEET_CONTENT_STYLE}
+          className={CONTENT_STYLE}
           aria-label="Your thoughts"
           placeholder="Dear journal…"
           dir="auto"
@@ -107,17 +107,17 @@ const WritingSheet = ({ onClose, onPublished }) => {
           onChange={(event) => updateDraft({ content: event.target.value })}
         />
         {errorMessage && (
-          <p role="alert" className={SHEET_ERROR_STYLE}>
+          <p role="alert" className={ERROR_STYLE}>
             {errorMessage}
           </p>
         )}
-        <div className={SHEET_ACTIONS_STYLE}>
+        <div className={ACTIONS_STYLE}>
           {confirmation === null && (
             <>
               {hasText && (
                 <button
                   type="button"
-                  className={SHEET_DELETE_STYLE}
+                  className={DELETE_STYLE}
                   onClick={() => setConfirmation("discard")}
                 >
                   Delete draft
@@ -125,7 +125,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
               )}
               <button
                 type="submit"
-                className={SHEET_PRIMARY_STYLE}
+                className={PRIMARY_STYLE}
                 disabled={!isReady}
               >
                 Publish
@@ -134,13 +134,13 @@ const WritingSheet = ({ onClose, onPublished }) => {
           )}
           {confirmation === "publish" && (
             <>
-              <p className={SHEET_QUESTION_STYLE}>
+              <p className={QUESTION_STYLE}>
                 Everyone will be able to read this. It can never be edited or
                 deleted.
               </p>
               <button
                 type="button"
-                className={SHEET_LINK_STYLE}
+                className={LINK_STYLE}
                 disabled={isPublishing}
                 onClick={() => setConfirmation(null)}
               >
@@ -148,7 +148,7 @@ const WritingSheet = ({ onClose, onPublished }) => {
               </button>
               <button
                 type="button"
-                className={SHEET_PRIMARY_STYLE}
+                className={PRIMARY_STYLE}
                 disabled={isPublishing}
                 onClick={publish}
               >
@@ -158,15 +158,15 @@ const WritingSheet = ({ onClose, onPublished }) => {
           )}
           {confirmation === "discard" && (
             <>
-              <p className={SHEET_QUESTION_STYLE}>Delete this draft?</p>
+              <p className={QUESTION_STYLE}>Delete this draft?</p>
               <button
                 type="button"
-                className={SHEET_LINK_STYLE}
+                className={LINK_STYLE}
                 onClick={() => setConfirmation(null)}
               >
                 Keep it
               </button>
-              <button type="button" className={SHEET_PRIMARY_STYLE} onClick={discard}>
+              <button type="button" className={PRIMARY_STYLE} onClick={discard}>
                 Delete
               </button>
             </>
@@ -177,4 +177,4 @@ const WritingSheet = ({ onClose, onPublished }) => {
   );
 };
 
-export default WritingSheet;
+export default WritingModal;
