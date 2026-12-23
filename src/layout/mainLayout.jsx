@@ -18,6 +18,8 @@ const MainLayout = ({ children }) => (
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="icon" href={icon.src} />
       <link rel="apple-touch-icon" href={appleIcon.src} />
+      <link rel="manifest" href="/manifest.webmanifest" />
+      <meta name="theme-color" content="#f7b47e" />
     </Head>
     <PageLoader />
     <Scenery />

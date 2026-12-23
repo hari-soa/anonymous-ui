@@ -33,6 +33,7 @@ You may delete what you write as long as it is not published. Once published, it
 - A draft that waits on your device until you publish or delete it
 - A place for every language
 - A layout made for phones, tablets and computers
+- A journal you can install from your browser, like an app
 
 ## The journal
 
