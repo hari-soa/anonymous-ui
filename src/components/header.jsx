@@ -4,6 +4,7 @@ import {
   HEADER_STYLE,
   LOGO_STYLE,
   SUBTITLE_STYLE,
+  TEXT_STYLE,
   TITLE_STYLE,
 } from "../styles/headerStyles";
 
@@ -15,10 +16,12 @@ const Header = () => (
       alt="A little ghost writing in a journal"
       preload
     />
-    <h1 className={TITLE_STYLE}>Ghosary</h1>
-    <p className={SUBTITLE_STYLE}>
-      A public journal. No name, no account, only what you feel.
-    </p>
+    <div className={TEXT_STYLE}>
+      <h1 className={TITLE_STYLE}>Ghosary</h1>
+      <p className={SUBTITLE_STYLE}>
+        A public journal. No name, no account, only what you feel.
+      </p>
+    </div>
   </header>
 );
 
