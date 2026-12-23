@@ -48,7 +48,7 @@ describe("Journal", () => {
     expect(screen.getByText("December 2026")).toBeTruthy();
   });
 
-  it("asks for a confirmation before publishing", async () => {
+  it("publishes on the first click but not with the Enter key", async () => {
     fetchMock
       .mockReturnValueOnce(respondWith({ entries: [], nextCursor: null }))
       .mockReturnValueOnce(respondWith(ENTRY, 201));
@@ -56,9 +56,11 @@ describe("Journal", () => {
     await screen.findByText("The first page is still blank.");
 
     writeEntry();
+    const isEnterAllowed = fireEvent.keyDown(screen.getByLabelText("Title"), {
+      key: "Enter",
+    });
+    expect(isEnterAllowed).toBe(false);
     fireEvent.click(screen.getByText("Publish"));
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByText("Publish forever"));
 
     expect(await screen.findByRole("heading", { name: "Today" })).toBeTruthy();
     expect(localStorage.getItem("anonymousDraft")).toBeNull();
@@ -75,7 +77,6 @@ describe("Journal", () => {
 
     writeEntry();
     fireEvent.click(screen.getByText("Publish"));
-    fireEvent.click(screen.getByText("Publish forever"));
 
     expect(await screen.findByText("Something went wrong")).toBeTruthy();
     expect(localStorage.getItem("anonymousDraft")).toContain("Calm");

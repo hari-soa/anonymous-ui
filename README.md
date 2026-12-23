@@ -22,6 +22,6 @@ You may delete what you write as long as it is not published. Once published, it
 
 ![The journal on a computer](screenshots/desktop.png)
 
-| Browsing | Reading | Writing | Publishing |
-| --- | --- | --- | --- |
-| ![The cards on a phone](screenshots/mobile.png) | ![Reading an entry](screenshots/reading.png) | ![Writing a new entry](screenshots/writing.png) | ![Confirming the publication](screenshots/publishing.png) |
+| Browsing | Reading | Writing |
+| --- | --- | --- |
+| ![The cards on a phone](screenshots/mobile.png) | ![Reading an entry](screenshots/reading.png) | ![Writing a new entry](screenshots/writing.png) |
