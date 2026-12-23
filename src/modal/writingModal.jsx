@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Spinner from "../components/spinner";
 import { clearDraft, loadDraft, saveDraft } from "../utils/draftStorage";
 import { publishEntry } from "../utils/entriesApi";
 import { TITLE_MAX_LENGTH } from "../utils/entry";
@@ -131,6 +132,7 @@ const WritingModal = ({ onClose, onPublished }) => {
                 className={PRIMARY_STYLE}
                 disabled={!isReady || isPublishing}
               >
+                {isPublishing && <Spinner />}
                 {isPublishing ? "Publishing…" : "Publish"}
               </button>
             </>
