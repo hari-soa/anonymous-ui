@@ -13,7 +13,7 @@ describe("draft storage", () => {
   });
 
   it("ignores a damaged draft", () => {
-    localStorage.setItem("anonymousDraft", "{oops");
+    localStorage.setItem("ghosaryDraft", "{oops");
 
     expect(loadDraft()).toEqual({ title: "", content: "" });
   });
