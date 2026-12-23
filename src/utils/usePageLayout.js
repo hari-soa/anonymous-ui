@@ -23,6 +23,7 @@ export const usePageLayout = (content) => {
       sheetRef.current.style.height = lines ? `${lines * LINE_HEIGHT}px` : "";
 
       const width = text.getBoundingClientRect().width;
+      text.style.columnWidth = width ? `${width}px` : "";
       const isRightToLeft = getComputedStyle(text).direction === "rtl";
 
       setLayout({
