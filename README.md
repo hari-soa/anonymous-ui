@@ -1,6 +1,6 @@
-# anonymous-ui
+# ghosary-ui
 
-**Anonymous** is a public journal where anyone can write and everyone can read.
+**Ghosary** is a public journal where anyone can write and everyone can read.
 The API lives in [ghosary](https://github.com/hari-soa/ghosary).
 
 ## The idea
