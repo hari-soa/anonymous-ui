@@ -12,6 +12,7 @@ You may delete what you write as long as it is not published. Once published, it
 ## What you will find
 
 - The newest thoughts first, gathered month by month
+- A card for each entry, opened with a button to read it whole
 - Long entries that turn into pages
 - A draft that waits on your device until you publish or delete it
 - A place for every language
@@ -21,6 +22,6 @@ You may delete what you write as long as it is not published. Once published, it
 
 ![The journal on a computer](screenshots/desktop.png)
 
-| Reading | Writing | Publishing |
-| --- | --- | --- |
-| ![Reading on a phone](screenshots/mobile.png) | ![Writing a new entry](screenshots/writing.png) | ![Confirming the publication](screenshots/publishing.png) |
+| Browsing | Reading | Writing | Publishing |
+| --- | --- | --- | --- |
+| ![The cards on a phone](screenshots/mobile.png) | ![Reading an entry](screenshots/reading.png) | ![Writing a new entry](screenshots/writing.png) | ![Confirming the publication](screenshots/publishing.png) |
