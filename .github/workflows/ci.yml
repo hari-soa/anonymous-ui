@@ -17,3 +17,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - uses: cypress-io/github-action@v6
+        with:
+          install-command: npx cypress install
+          start: npm start
+          wait-on: http://localhost:3000
