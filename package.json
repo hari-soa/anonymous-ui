@@ -1,7 +1,7 @@
 {
-  "name": "anonymous-ui",
+  "name": "ghosary-ui",
   "version": "1.0.0",
-  "description": "A public anonymous journal",
+  "description": "Ghosary, a public journal",
   "private": true,
   "engines": {
     "node": ">=22"

@@ -63,7 +63,7 @@ describe("Journal", () => {
     fireEvent.click(screen.getByText("Publish"));
 
     expect(await screen.findByRole("heading", { name: "Today" })).toBeTruthy();
-    expect(localStorage.getItem("anonymousDraft")).toBeNull();
+    expect(localStorage.getItem("ghosaryDraft")).toBeNull();
   });
 
   it("keeps the draft when publishing fails", async () => {
@@ -79,7 +79,7 @@ describe("Journal", () => {
     fireEvent.click(screen.getByText("Publish"));
 
     expect(await screen.findByText("Something went wrong")).toBeTruthy();
-    expect(localStorage.getItem("anonymousDraft")).toContain("Calm");
+    expect(localStorage.getItem("ghosaryDraft")).toContain("Calm");
   });
 
   it("lets the writer delete a draft", async () => {
@@ -93,7 +93,7 @@ describe("Journal", () => {
     fireEvent.click(screen.getByText("Delete draft"));
     fireEvent.click(screen.getByText("Delete"));
 
-    expect(localStorage.getItem("anonymousDraft")).toBeNull();
+    expect(localStorage.getItem("ghosaryDraft")).toBeNull();
     expect(screen.queryByLabelText("Title")).toBeNull();
   });
 

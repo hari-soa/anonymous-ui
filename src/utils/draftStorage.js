@@ -1,4 +1,4 @@
-const DRAFT_KEY = "anonymousDraft";
+const DRAFT_KEY = "ghosaryDraft";
 const EMPTY_DRAFT = { title: "", content: "" };
 
 export const loadDraft = () => {
