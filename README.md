@@ -24,17 +24,27 @@ You may delete what you write as long as it is not published. Once published, it
 
 ## What you will find
 
-- The newest thoughts first, gathered month by month
+- A welcome page pinned at the top of the journal
+- The newest thoughts first, gathered month by month, each month with a gentle quote
 - A card for each entry, opened with a button to read it whole
-- Long entries that turn into pages, written like a real diary
-- A gentle quote under every month
-- An autumn tree with falling leaves, and a soft melody you can switch off
-- A sign of life while the page, the journal or your publication is loading
+- Long entries that turn from page to page, written like a real diary
 - A draft that waits on your device until you publish or delete it
 - A place for every language
-- A layout made for phones, tablets and computers
-- A journal you can install from your browser, like an app
-- A notification when someone writes a new page, if you accept it
+- A sign of life while the page, the journal or your publication is loading
+
+## The mood
+
+- Warm, cozy colors and handwritten letters
+- A little ghost writing in its journal
+- An autumn tree with falling leaves
+- A soft melody, on by default, that you can switch off
+- A "Why Ghosary?" note beside the journal on computers, behind a button on phones
+
+## Take it with you
+
+- Made for phones, tablets and computers
+- Install it from your browser, like an app: there is no install button in the page
+- Get a notification when someone writes a new page, if you accept it. The browser asks on your first click, and the message never shows what was written. On iPhone, add the journal to the home screen first
 
 ## The journal
 
