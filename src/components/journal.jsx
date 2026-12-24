@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchEntries } from "../utils/entriesApi";
 import { groupByMonth } from "../utils/groupByMonth";
-import { usePinnedEntry } from "../utils/usePinnedEntry";
+import { usePinnedEntries } from "../utils/usePinnedEntries";
 import LoadingCards from "./loadingCards";
 import MonthSection from "./monthSection";
 import PinnedCard from "./pinnedCard";
@@ -23,7 +23,7 @@ const Journal = () => {
   const [hasFailed, setHasFailed] = useState(false);
   const [isWriting, setIsWriting] = useState(false);
   const [isSlow, setIsSlow] = useState(false);
-  const pinned = usePinnedEntry();
+  const pinned = usePinnedEntries();
 
   const loadEntries = async (before) => {
     setIsLoading(true);
@@ -71,11 +71,14 @@ const Journal = () => {
 
   const isEmpty = !isLoading && !hasFailed && entries.length === 0;
 
-  const monthEntries = entries.filter(({ id }) => id !== pinned?.id);
+  const pinnedIds = new Set(pinned.map(({ id }) => id));
+  const monthEntries = entries.filter(({ id }) => !pinnedIds.has(id));
 
   return (
     <>
-      {pinned && <PinnedCard entry={pinned} />}
+      {pinned.map((entry) => (
+        <PinnedCard key={entry.id} entry={entry} />
+      ))}
       {groupByMonth(monthEntries).map((month) => (
         <MonthSection key={month.key} month={month} />
       ))}
