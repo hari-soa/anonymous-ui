@@ -1,4 +1,5 @@
 import Head from "next/head";
+import NotificationSetup from "../components/notificationSetup";
 import PageLoader from "../components/pageLoader";
 import Scenery from "../components/scenery";
 import SoundButton from "../components/soundButton";
@@ -21,6 +22,7 @@ const MainLayout = ({ children }) => (
       <link rel="manifest" href="/manifest.webmanifest" />
       <meta name="theme-color" content="#f5a05c" />
     </Head>
+    <NotificationSetup />
     <PageLoader />
     <Scenery />
     <WhyGhosary />
