@@ -1,6 +1,6 @@
 import { chooseServer } from "../../utils/chooseServer";
 
-const ALLOWED_PATHS = ["entries", "health"];
+const ALLOWED_PATHS = ["entries", "health", "push/key", "push/subscriptions"];
 const FORWARDED_HEADERS = ["content-type", "x-forwarded-for"];
 
 export const config = { api: { bodyParser: false } };
