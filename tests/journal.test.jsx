@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Journal from "../src/components/journal";
 
-vi.mock("../src/utils/usePinnedEntry", () => ({ usePinnedEntry: () => null }));
+vi.mock("../src/utils/usePinnedEntries", () => ({ usePinnedEntries: () => [] }));
 
 const ENTRY = {
   id: 1,
