@@ -9,24 +9,27 @@ const WELCOME = {
   createdAt: "2026-12-23T09:00:00Z",
 };
 
-describe("pinned entry", () => {
+const TEAMWORK = { ...WELCOME, id: 37, title: "Teamwork" };
+
+describe("pinned entries", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
   });
 
-  it("shows the first entry once, above the months", async () => {
+  it("shows each pinned entry once, above the months", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(() =>
-        Promise.resolve(new Response(JSON.stringify({ entries: [WELCOME], nextCursor: null }))),
+        Promise.resolve(new Response(JSON.stringify({ entries: [TEAMWORK, WELCOME], nextCursor: null }))),
       ),
     );
 
     render(<Journal />);
 
-    expect(await screen.findByRole("article", { name: "Pinned entry" })).toBeTruthy();
+    expect(await screen.findAllByRole("article", { name: "Pinned entry" })).toHaveLength(2);
     expect(screen.getAllByText("Welcome")).toHaveLength(1);
+    expect(screen.getAllByText("Teamwork")).toHaveLength(1);
     expect(screen.queryByText("December 2026")).toBeNull();
   });
 });

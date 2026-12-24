@@ -24,7 +24,7 @@ You may delete what you write as long as it is not published. Once published, it
 
 ## What you will find
 
-- A welcome page pinned at the top of the journal
+- A welcome page and a few chosen pages pinned at the top of the journal
 - The newest thoughts first, gathered month by month, each month with a gentle quote
 - A card for each entry, opened with a button to read it whole
 - Long entries that turn from page to page, written like a real diary
